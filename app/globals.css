@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────────────────────── */
+:root {
+  --cream: #faf6ef;
+  --offwhite: #fdfbf7;
+  --beige: #efe4d2;
+  --saffron: #e8933a;
+  --gold: #c9a24b;
+  --soft-yellow: #f6e7b8;
+  --brown: #3a2a1a;
+  --brown-muted: #6e5a45;
+  --twilight: #1c1206;
+
+  /* System-wide base typeface: real SF Pro on Apple devices, and a near-identical
+     clean fallback (Inter) everywhere else. To force SF Pro on Windows/Android too,
+     self-host the font files — see public/fonts/README.md. */
+  --font-sf: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system,
+    BlinkMacSystemFont, var(--font-inter), system-ui, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--brown);
+    font-family: var(--font-sf);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--saffron);
+    color: var(--offwhite);
+  }
+
+  /* Warm, slim scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--gold), var(--saffron));
+    border-radius: 999px;
+    border: 3px solid var(--cream);
+  }
+
+  /* Hide the native cursor ONLY once the custom cursor has mounted and added
+     this class (see components/ui/CustomCursor.tsx). If the custom cursor never
+     mounts — touch, reduced-motion, or any failure — the native cursor stays,
+     so the pointer can never fully disappear. */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ── Marquee (testimonials) ────────────────────────────────────────────── */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
