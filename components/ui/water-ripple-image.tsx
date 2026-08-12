@@ -306,7 +306,13 @@ export default function WaterRippleImage({
     const onResize = () => resize();
     window.addEventListener('resize', onResize);
 
+    // Only render while on screen — the ripple is GPU-heavy, especially on mobile.
+    let visible = true;
     const render = () => {
+      if (!visible) {
+        animRef.current = null;
+        return;
+      }
       const u = uniformsRef.current;
       if (u['u_time']) {
         gl.uniform1f(u['u_time'], performance.now());
@@ -314,10 +320,22 @@ export default function WaterRippleImage({
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       animRef.current = requestAnimationFrame(render);
     };
-    animRef.current = requestAnimationFrame(render);
+    const startLoop = () => {
+      if (animRef.current == null) animRef.current = requestAnimationFrame(render);
+    };
+    const vo = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible) startLoop();
+      },
+      { threshold: 0 }
+    );
+    vo.observe(canvas);
+    startLoop();
 
     return () => {
       ro.disconnect();
+      vo.disconnect();
       window.removeEventListener('resize', onResize);
       if (animRef.current) cancelAnimationFrame(animRef.current);
       if (texRef.current) gl.deleteTexture(texRef.current);

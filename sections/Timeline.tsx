@@ -1,25 +1,38 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { journeyStops, timelineEyebrow, timelineTitle, timelineIntro } from "@/data/timeline";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useIsDesktop } from "@/hooks/useMediaQuery";
 import { VideoBackdrop } from "@/components/ui/VideoBackdrop";
 
 /**
- * Sacred Journey Timeline — a pinned, horizontally-scrubbed walk through Braj.
- * Each stop occupies the viewport; scrolling advances a progress dot along the
- * path and deepens the sky from dawn to dusk (via each stop's `warmth`).
+ * Sacred Journey Timeline.
  *
- * Reduced-motion users get a calm vertical timeline instead of the pinned track.
+ * Desktop: a pinned, horizontally-scrubbed walk through Braj, each stop backed
+ * by its soft-blurred clip.
+ *
+ * Phones / reduced-motion: a calm vertical stack (no scroll-pinning, no
+ * autoplaying video) — each step keeps its clip as a blurred still poster, so
+ * it reads the same but scrolls natively and stays smooth on mobile.
  */
 export function Timeline() {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
+  const isDesktop = useIsDesktop();
+
+  // `mounted` keeps SSR + first client render identical (horizontal) so desktop
+  // never flashes; phones switch to the vertical layout right after mount.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const useVertical = mounted && (reduced || !isDesktop);
 
   useLayoutEffect(() => {
-    if (reduced) return;
+    // Only the pinned horizontal walk uses GSAP — never on phones / reduced motion.
+    if (!mounted || !isDesktop || reduced) return;
     const ctx = gsap.context(() => {
       const distance = () => (track.current?.scrollWidth ?? 0) - window.innerWidth;
 
@@ -40,30 +53,65 @@ export function Timeline() {
         },
       }).add(tween);
 
-      // Recalculate positions after layout settles / smooth-scroll goes live so
-      // the pin start/end line up correctly (the home intro can shift layout
-      // before this section is reached).
       ScrollTrigger.refresh();
     }, root);
     return () => ctx.revert();
-  }, [reduced]);
+  }, [mounted, isDesktop, reduced]);
 
-  if (reduced) {
-    // Static, elegant vertical fallback
+  if (useVertical) {
+    // Vertical stack — one calm card per step, its clip shown as a blurred still.
     return (
-      <section id="timeline" className="px-6 py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs uppercase tracking-eyebrow text-gold">{timelineEyebrow}</p>
-          <h2 className="mt-3 font-display text-4xl text-brown">{timelineTitle}</h2>
-          <p className="mt-2 font-quote text-xl italic text-brown-muted">{timelineIntro}</p>
-          <ol className="mt-10 space-y-8 border-l border-gold/30 pl-8">
-            {journeyStops.map((s) => (
-              <li key={s.id}>
-                <h3 className="font-display text-2xl text-brown">
-                  <span className="mr-2">{s.glyph}</span>
-                  {s.title}
-                </h3>
-                <p className="mt-1 text-brown-muted">{s.caption}</p>
+      <section id="timeline" className="px-5 py-16 sm:py-24">
+        <div className="mx-auto max-w-2xl">
+          <p className="text-center text-xs uppercase tracking-eyebrow text-gold">{timelineEyebrow}</p>
+          <h2 className="mt-2 text-center font-display text-[clamp(1.8rem,8vw,2.6rem)] font-semibold text-brown">
+            {timelineTitle}
+          </h2>
+          <p className="mt-2 text-center font-quote text-base italic text-brown-muted">{timelineIntro}</p>
+
+          <ol className="mt-10 flex flex-col gap-5">
+            {journeyStops.map((s, i) => (
+              <li
+                key={s.id}
+                className="relative overflow-hidden rounded-3xl border border-white/40 shadow-soft"
+              >
+                {s.poster && (
+                  <>
+                    <Image
+                      src={s.poster}
+                      alt=""
+                      aria-hidden
+                      fill
+                      sizes="100vw"
+                      className="scale-110 object-cover blur-md"
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(253,249,226,0.88) 0%, rgba(253,249,226,0.6) 28%, rgba(253,249,226,0.6) 72%, rgba(253,249,226,0.88) 100%)",
+                      }}
+                    />
+                  </>
+                )}
+                <div className="relative z-10 flex flex-col items-center px-6 py-11 text-center">
+                  <span className="font-display text-xs tracking-eyebrow text-gold">
+                    STEP {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="my-4 flex h-20 w-20 items-center justify-center rounded-full border border-gold/30 bg-white/55 text-3xl shadow-glass backdrop-blur-md"
+                    aria-hidden
+                  >
+                    {s.glyph}
+                  </span>
+                  <h3 className="font-display text-[clamp(1.7rem,7vw,2.4rem)] font-bold text-brown">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-balance font-quote text-base italic text-brown-muted">
+                    {s.caption}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>

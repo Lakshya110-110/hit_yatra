@@ -110,6 +110,7 @@ export function Gallery() {
                       muted
                       loop
                       playsInline
+                      preload="none"
                       poster={item.poster ? resolveMedia(item.poster) : undefined}
                       onMouseEnter={(e) => e.currentTarget.play()}
                       onMouseLeave={(e) => e.currentTarget.pause()}
