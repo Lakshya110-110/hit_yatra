@@ -3,9 +3,32 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
 import { faqItems, faqEyebrow, faqTitle } from "@/data/faq";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/cn";
+
+/**
+ * A FAQ row that fades in as it enters and out as it leaves — both scroll
+ * directions — via IntersectionObserver (whileInView), which works with Lenis
+ * smooth-scroll. It's a soft opacity + gentle rise with NO blur: the old shared
+ * reveal glitched here because it animated an 8px blur + 52px jump that kept
+ * re-firing across the accordion's changing height.
+ */
+function FaqRow({ children }: { children: React.ReactNode }) {
+  const reduced = usePrefersReducedMotion();
+  if (reduced) return <div>{children}</div>;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, margin: "-12% 0px -12% 0px" }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 /**
  * FAQ — a calm accordion, one panel open at a time, with a gold "+" that
@@ -23,7 +46,7 @@ export function Faq() {
           {faqItems.map((item) => {
             const isOpen = open === item.id;
             return (
-              <Reveal key={item.id} as="div" once>
+              <FaqRow key={item.id}>
                 <button
                   onClick={() => setOpen(isOpen ? null : item.id)}
                   aria-expanded={isOpen}
@@ -55,7 +78,7 @@ export function Faq() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </Reveal>
+              </FaqRow>
             );
           })}
         </div>
