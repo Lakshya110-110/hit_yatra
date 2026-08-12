@@ -51,7 +51,7 @@ export function Faq() {
                       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pr-14 leading-relaxed text-brown-muted">{item.answer}</p>
+                      <p className="pb-6 pr-14 leading-relaxed text-brown-muted text-justify hyphens-auto">{item.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

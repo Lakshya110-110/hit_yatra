@@ -39,17 +39,55 @@ export const galleryCategories: (GalleryCategory | "All")[] = [
 ];
 
 export const galleryItems: GalleryItem[] = [
-  { id: "g1", category: "Darshan", type: "image", src: "", caption: "Morning darshan at Shriji", span: "lg", tone: 0.15 },
-  { id: "g2", category: "Kirtan", type: "image", src: "", caption: "Voices rising in sankirtan", span: "md", tone: 0.4 },
-  { id: "g3", category: "Parikrama", type: "image", src: "", caption: "The Govardhan parikrama", span: "sm", tone: 0.55 },
-  { id: "g4", category: "Seva", type: "image", src: "", caption: "Seva at the dham", span: "md", tone: 0.7 },
-  { id: "g5", category: "Moments", type: "image", src: "", caption: "A quiet moment of prayer", span: "sm", tone: 0.3 },
-  { id: "g6", category: "Blessings", type: "image", src: "", caption: "Blessings of Ladli Ji", span: "lg", tone: 0.85 },
+  // ── Darshan ─────────────────────────────────────────────────────────────
+  { id: "d1", category: "Darshan", type: "image", src: "/images/gallery/p72.jpg", caption: "Shri Radha–Krishna, adorned for darshan", span: "lg", tone: 0.5 },
   { id: "guru", category: "Darshan", type: "image", src: "/images/hit-yatra-guru.jpg", caption: "In sacred presence", span: "lg", tone: 0.5 },
-  { id: "g7", category: "Darshan", type: "image", src: "", caption: "Evening aarti glow", span: "md", tone: 0.5 },
-  { id: "g8", category: "Kirtan", type: "image", src: "", caption: "Radha Naam upon every breath", span: "sm", tone: 0.62 },
-  { id: "g9", category: "Parikrama", type: "image", src: "", caption: "Footsteps of the faithful", span: "md", tone: 0.25 },
-  { id: "g10", category: "Moments", type: "image", src: "", caption: "Petals and prayer", span: "sm", tone: 0.9 },
-  { id: "g11", category: "Seva", type: "image", src: "", caption: "Hands joined in service", span: "lg", tone: 0.45 },
-  { id: "g12", category: "Blessings", type: "image", src: "", caption: "Grace carried home", span: "md", tone: 0.75 },
+  { id: "d2", category: "Darshan", type: "image", src: "/images/gallery/p25.jpg", caption: "A lotus offered at the feet", span: "md", tone: 0.6 },
+  { id: "d3", category: "Darshan", type: "image", src: "/images/gallery/p37.jpg", caption: "Evening shringar at the temple", span: "md", tone: 0.4 },
+  { id: "d4", category: "Darshan", type: "image", src: "/images/gallery/p68.jpg", caption: "The divine couple beneath the trees", span: "sm", tone: 0.55 },
+  { id: "d5", category: "Darshan", type: "image", src: "/images/gallery/p66.jpg", caption: "Before the golden sun-disc", span: "md", tone: 0.5 },
+
+  // ── Kirtan / Satsang ────────────────────────────────────────────────────
+  { id: "k1", category: "Kirtan", type: "image", src: "/images/gallery/p04.jpg", caption: "A festive night of kirtan", span: "md", tone: 0.35 },
+  { id: "k2", category: "Kirtan", type: "image", src: "/images/gallery/p27.jpg", caption: "Satsang gathered in the shade", span: "sm", tone: 0.62 },
+
+  // ── Parikrama ───────────────────────────────────────────────────────────
+  { id: "p1", category: "Parikrama", type: "image", src: "/images/gallery/p32.jpg", caption: "The chhatri upon the sacred kund", span: "lg", tone: 0.3 },
+  { id: "p2", category: "Parikrama", type: "image", src: "/images/gallery/p34.jpg", caption: "Yamuna aarti at dusk", span: "md", tone: 0.25 },
+
+  // ── Seva ────────────────────────────────────────────────────────────────
+  { id: "s1", category: "Seva", type: "image", src: "/images/gallery/p74.jpg", caption: "Shringar seva — dressing the deities", span: "md", tone: 0.45 },
+  { id: "s2", category: "Seva", type: "image", src: "/images/gallery/p45.jpg", caption: "Lamps lit in loving service", span: "sm", tone: 0.7 },
+  { id: "s3", category: "Seva", type: "image", src: "/images/gallery/p49.jpg", caption: "Compassion for every creature of Braj", span: "md", tone: 0.5 },
+  { id: "s4", category: "Seva", type: "image", src: "/images/gallery/p23.jpg", caption: "Carrying the deities with loving care", span: "lg", tone: 0.4 },
+  { id: "s5", category: "Seva", type: "image", src: "/images/gallery/p46.jpg", caption: "Evening lamps offered in the dark", span: "md", tone: 0.72 },
+  { id: "s6", category: "Seva", type: "image", src: "/images/gallery/p16.jpg", caption: "In service, the deities held close", span: "sm", tone: 0.5 },
+  { id: "s7", category: "Seva", type: "image", src: "/images/gallery/p60.jpg", caption: "A quiet offering before the beloved form", span: "md", tone: 0.55 },
+
+  // ── Moments ─────────────────────────────────────────────────────────────
+  { id: "m1", category: "Moments", type: "image", src: "/images/gallery/p03.jpg", caption: "Temple silhouette at golden hour", span: "lg", tone: 0.2 },
+  { id: "m2", category: "Moments", type: "image", src: "/images/gallery/p43.jpg", caption: "Stillness at the kund", span: "sm", tone: 0.3 },
+  { id: "m3", category: "Moments", type: "image", src: "/images/gallery/p35.jpg", caption: "Boats upon the Yamuna", span: "md", tone: 0.28 },
+
+  // ── Blessings ───────────────────────────────────────────────────────────
+  { id: "b1", category: "Blessings", type: "image", src: "/images/gallery/p62.jpg", caption: "At the guru's charan", span: "lg", tone: 0.85 },
+  { id: "b2", category: "Blessings", type: "image", src: "/images/gallery/p61.jpg", caption: "A head bowed at the sacred feet", span: "md", tone: 0.8 },
+  { id: "b3", category: "Blessings", type: "image", src: "/images/gallery/p63.jpg", caption: "Resting in garlands of grace", span: "sm", tone: 0.75 },
+
+  // ── Deity darshan videos ────────────────────────────────────────────────
+  // Cinematic clips of the shringar and darshan of Shri Radha–Krishna. They
+  // play on hover in the masonry and with controls in the lightbox; each has a
+  // poster frame (auto-extracted) so the tile is never black before it loads.
+  { id: "v-7816", category: "Darshan", type: "video", src: "/videos/MVI_7816.mp4", poster: "/images/gallery/vposter-7816.jpg", caption: "The divine couple, adorned", span: "lg", tone: 0.5 },
+  { id: "v-7817", category: "Darshan", type: "video", src: "/videos/MVI_7817.mp4", poster: "/images/gallery/vposter-7817.jpg", caption: "Shri Radha–Krishna at darshan", span: "md", tone: 0.5 },
+  { id: "v-7710", category: "Darshan", type: "video", src: "/videos/MVI_7710.mp4", poster: "/images/gallery/vposter-7710.jpg", caption: "Draped in bandhani and gold", span: "sm", tone: 0.5 },
+  { id: "v-7640", category: "Darshan", type: "video", src: "/videos/MVI_7640.mp4", poster: "/images/gallery/vposter-7640.jpg", caption: "The golden shringar of the Lord", span: "md", tone: 0.5 },
+  { id: "v-7958", category: "Darshan", type: "video", src: "/videos/MVI_7958.mp4", poster: "/images/gallery/vposter-7958.jpg", caption: "Garlanded in jasmine", span: "sm", tone: 0.55 },
+  { id: "v-7760", category: "Kirtan", type: "video", src: "/videos/MVI_7760.mp4", poster: "/images/gallery/vposter-7760.jpg", caption: "The flute that calls the heart", span: "md", tone: 0.4 },
+  { id: "v-7804", category: "Seva", type: "video", src: "/videos/MVI_7804.mp4", poster: "/images/gallery/vposter-7804.jpg", caption: "Shringar seva — adorning the deity", span: "md", tone: 0.45 },
+  { id: "v-7638", category: "Seva", type: "video", src: "/videos/MVI_7638.mp4", poster: "/images/gallery/vposter-7638.jpg", caption: "Every ornament placed with love", span: "sm", tone: 0.5 },
+  { id: "v-7709", category: "Seva", type: "video", src: "/videos/MVI_7709.mp4", poster: "/images/gallery/vposter-7709.jpg", caption: "Carrying the Lord through Braj", span: "md", tone: 0.4 },
+  { id: "v-7953", category: "Seva", type: "video", src: "/videos/MVI_7953.mp4", poster: "/images/gallery/vposter-7953.jpg", caption: "Offerings tied with devotion", span: "sm", tone: 0.5 },
+  { id: "v-7937", category: "Blessings", type: "video", src: "/videos/MVI_7937.mp4", poster: "/images/gallery/vposter-7937.jpg", caption: "Petals and marigold for the Lord", span: "md", tone: 0.85 },
+  { id: "v-7945", category: "Blessings", type: "video", src: "/videos/MVI_7945.mp4", poster: "/images/gallery/vposter-7945.jpg", caption: "Garlands of grace", span: "sm", tone: 0.8 },
 ];

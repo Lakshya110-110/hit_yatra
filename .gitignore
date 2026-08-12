@@ -9,3 +9,17 @@ npm-debug.log*
 .env.local
 .vercel
 next-env.d.ts
+
+# Unused source media — the site uses the converted files in
+# public/images/gallery and public/videos. Keeping originals out of the repo
+# keeps clones and deploys lean (they are not referenced anywhere).
+/public/images/*.HEIC
+/public/images/*.MOV
+/public/images/*.mp4
+/public/images/*.jpeg
+/public/images/2C88656A-DA46-4F82-AEAD-2F8B0BD7C163.jpg
+/public/images/wp9418949.webp
+/public/videos/MVI_7760(1).mp4
+
+# Scratch conversion scripts
+/_*.mjs

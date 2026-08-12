@@ -20,22 +20,22 @@ const config: Config = {
         twilight: "var(--twilight)",
       },
       fontFamily: {
-        display: ["var(--font-sf)", "system-ui", "sans-serif"],
-        body: ["var(--font-sf)", "system-ui", "sans-serif"],
-        sans: ["var(--font-sf)", "system-ui", "sans-serif"],
-        quote: ["var(--font-sf)", "system-ui", "sans-serif"],
+        display: ["var(--font-primary)", "serif"],
+        body: ["var(--font-primary)", "serif"],
+        sans: ["var(--font-primary)", "serif"],
+        quote: ["var(--font-primary)", "serif"],
       },
       letterSpacing: {
         eyebrow: "0.28em",
       },
       boxShadow: {
         soft: "0 20px 60px -30px rgba(58, 42, 26, 0.35)",
-        glow: "0 0 60px -10px rgba(232, 147, 58, 0.45)",
+        glow: "0 0 60px -10px rgba(185, 132, 63, 0.45)",
         glass: "0 12px 40px -12px rgba(58, 42, 26, 0.25)",
       },
       backgroundImage: {
         "dawn": "linear-gradient(180deg, var(--soft-yellow) 0%, var(--cream) 45%, var(--offwhite) 100%)",
-        "dusk": "linear-gradient(180deg, #3a1f0c 0%, #24140a 55%, var(--twilight) 100%)",
+        "dusk": "linear-gradient(180deg, #3a2f1c 0%, #251a0d 55%, var(--twilight) 100%)",
       },
       transitionTimingFunction: {
         divine: "cubic-bezier(0.16, 1, 0.3, 1)",

@@ -153,7 +153,7 @@ function Detail({ label, text }: { label: string; text: string }) {
   return (
     <div>
       <p className="text-xs font-medium uppercase tracking-eyebrow text-gold">{label}</p>
-      <p className="mt-2 leading-relaxed text-brown-muted">{text}</p>
+      <p className="mt-2 leading-relaxed text-brown-muted text-justify hyphens-auto">{text}</p>
     </div>
   );
 }

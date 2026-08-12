@@ -1,4 +1,35 @@
-# /public/fonts — using real SF Pro everywhere
+# /public/fonts — fonts for Hit Yatra
+
+## Glook (primary site typeface) — DROP FILES HERE
+
+Glook is the site's primary font. It is **self-hosted** (not a Google font), and
+it is already fully wired up: the `@font-face` blocks at the top of
+`app/globals.css` and the `--font-glook` token point every piece of type at
+Glook, falling back to the SF Pro / Inter system stack until the files exist.
+
+**To activate Glook, drop the weight files into this folder using these exact
+names** (`.woff2` preferred):
+
+| Weight | Filename            |
+|--------|---------------------|
+| 300    | `Glook-Light.woff2`    |
+| 400    | `Glook-Regular.woff2`  |
+| 500    | `Glook-Medium.woff2`   |
+| 600    | `Glook-SemiBold.woff2` |
+| 700    | `Glook-Bold.woff2`     |
+
+Notes:
+- Ship only the weights you have — delete the unused `@font-face` blocks in
+  `app/globals.css` so the browser doesn't 404 on missing files.
+- If your files are `.ttf`/`.otf` instead of `.woff2`, or use different names,
+  update the `url()`/`format()` in the `@font-face` blocks to match (or tell me
+  the names and I'll adjust them).
+- No component edits are needed — Glook leads the `--font-glook` stack, so it
+  takes over site-wide the moment the files are present.
+
+---
+
+## /public/fonts — using real SF Pro everywhere (fallback)
 
 SF Pro is **Apple's proprietary font**. The site already uses it via a system
 font stack (`--font-sf` in `app/globals.css`), so:

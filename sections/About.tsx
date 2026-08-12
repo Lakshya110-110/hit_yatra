@@ -14,16 +14,6 @@ import { aboutEyebrow, aboutTitle, aboutBlocks, aboutQuote } from "@/data/about"
 export function About() {
   return (
     <section id="about" className="relative overflow-hidden px-6 py-16 sm:py-24">
-      {/* faint devotional watermark — gold, softly faded and set behind the
-          text for a layered, 3D feel (opacity utility is reliable here, unlike
-          the color/alpha modifier which fails on our hex CSS variable) */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[-4%] top-1/3 z-0 select-none font-display text-[clamp(13rem,30vw,26rem)] leading-none text-gold opacity-[0.1] blur-[1px]"
-      >
-        ॐ
-      </div>
-
       <div className="relative z-10 mx-auto max-w-3xl">
         <SectionHeading eyebrow={aboutEyebrow} title={aboutTitle} />
 

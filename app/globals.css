@@ -2,17 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Glook (self-hosted, primary typeface) ─────────────────────────────────
+   Glook is not a Google font, so it is self-hosted. Drop the weight files into
+   /public/fonts using the exact names below and Glook takes over site-wide
+   automatically (it leads the --font-glook stack). Until the files are present,
+   each @font-face simply resolves to nothing and the stack falls back to the
+   SF Pro / Inter system stack — so the site renders unchanged in the meantime.
+   Prefer .woff2; if you only have .ttf/.otf, change the url()/format() below.
+   Ship only the weights you actually have — remove the blocks you don't. */
+@font-face {
+  font-family: "Glook";
+  src: url("/fonts/Glook-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glook";
+  src: url("/fonts/Glook-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glook";
+  src: url("/fonts/Glook-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glook";
+  src: url("/fonts/Glook-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glook";
+  src: url("/fonts/Glook-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 :root {
-  --cream: #faf6ef;
-  --offwhite: #fdfbf7;
-  --beige: #efe4d2;
-  --saffron: #e8933a;
-  --gold: #c9a24b;
-  --soft-yellow: #f6e7b8;
-  --brown: #3a2a1a;
-  --brown-muted: #6e5a45;
-  --twilight: #1c1206;
+  /* Palette — client swatches: fdf9e2 (cream), 8e7759 (taupe), efd4a5 (wheat).
+     The three hexes map to their natural roles; the remaining tokens are
+     harmonised tints/shades of the same warm family. Body text stays a darker
+     warm brown (not the taupe) so it keeps enough contrast on the cream. */
+  --cream: #fdf9e2; /* swatch 1 — main light background */
+  --offwhite: #fffdf4; /* a hair lighter than cream */
+  --beige: #efd4a5; /* swatch 3 — wheat / gradient end */
+  --saffron: #b9843f; /* warm caramel accent (CTAs, cursor, hovers) */
+  --gold: #c2a35e; /* muted gold bridging taupe ↔ wheat */
+  --soft-yellow: #f4e3b0; /* sits between cream and wheat (dawn gradient) */
+  --brown: #4a3b27; /* primary text — readable dark warm brown */
+  --brown-muted: #8e7759; /* swatch 2 — taupe, for secondary/muted text */
+  --twilight: #241a0e; /* deep warm brown for dark sections */
 
   /* System-wide base typeface: real SF Pro on Apple devices, and a near-identical
      clean fallback (Inter) everywhere else. To force SF Pro on Windows/Android too,
@@ -20,6 +68,19 @@
   --font-sf: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system,
     BlinkMacSystemFont, var(--font-inter), system-ui, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
+
+  /* Primary site typeface: self-hosted Glook, falling back to the SF Pro / Inter
+     system stack until the Glook files land in /public/fonts (see @font-face above
+     and public/fonts/README.md). Kept available for opt-in use. */
+  --font-glook: "Glook", var(--font-sf);
+
+  /* ── Site-wide typeface ──────────────────────────────────────────────────
+     Cormorant (loaded via next/font in lib/fonts.ts) — an elegant calligraphic
+     serif matching the client's reference. Falls back to system serifs if the
+     web font hasn't loaded. Every type token points here, so changing this one
+     line swaps the whole site's font. */
+  --font-primary: var(--font-cormorant), "Cormorant", "Cormorant Garamond",
+    Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -32,7 +93,7 @@
   body {
     background-color: var(--cream);
     color: var(--brown);
-    font-family: var(--font-sf);
+    font-family: var(--font-primary);
     overflow-x: hidden;
   }
 

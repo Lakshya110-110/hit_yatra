@@ -63,6 +63,9 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Expose the live instance so controls (e.g. the navbar) can scrollTo.
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
@@ -89,6 +92,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(raf);
       lenis.destroy();
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, [active]);
 

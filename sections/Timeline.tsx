@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { journeyStops, timelineEyebrow, timelineTitle, timelineIntro } from "@/data/timeline";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { cn } from "@/lib/cn";
+import { VideoBackdrop } from "@/components/ui/VideoBackdrop";
 
 /**
  * Sacred Journey Timeline — a pinned, horizontally-scrubbed walk through Braj.
@@ -99,42 +99,38 @@ export function Timeline() {
           {journeyStops.map((stop, i) => (
             <article
               key={stop.id}
-              className="journey-panel relative flex h-full w-screen flex-col items-center justify-center px-8 pb-16"
-              style={{
-                background: `radial-gradient(120% 90% at 50% 40%, rgba(246,231,184,${0.5 - stop.warmth * 0.3}) 0%, transparent 60%)`,
-              }}
+              className="journey-panel relative flex h-full w-screen flex-col items-center justify-center overflow-hidden px-8 pb-16"
             >
-              <span className="journey-anim font-display text-sm tracking-eyebrow text-gold">
-                STEP {String(i + 1).padStart(2, "0")}
-              </span>
-              <span
-                className="journey-anim my-5 flex h-24 w-24 items-center justify-center rounded-full border border-gold/30 bg-white/40 text-4xl shadow-glass backdrop-blur-md sm:my-6 sm:h-28 sm:w-28 sm:text-5xl"
-                aria-hidden
-              >
-                {stop.glyph}
-              </span>
-              <h3 className="journey-anim font-display text-[clamp(2.2rem,6vw,4.5rem)] font-bold text-brown">
-                {stop.title}
-              </h3>
-              <p className="journey-anim mt-4 max-w-md text-balance text-center font-quote text-lg italic text-brown-muted sm:text-xl">
-                {stop.caption}
-              </p>
-            </article>
-          ))}
-        </div>
+              {/* the uploaded clip — gently blurred so it reads as soft ambient
+                  texture that melts into the cream, with the text clear on top */}
+              {stop.video && (
+                <VideoBackdrop
+                  src={stop.video}
+                  poster={stop.poster}
+                  opacity={0.8}
+                  wash={0.46}
+                  blur={18}
+                />
+              )}
 
-        {/* progress path */}
-        <div className="absolute inset-x-0 bottom-6 z-20 mx-auto flex max-w-3xl items-center gap-2 px-8">
-          {journeyStops.map((stop, i) => (
-            <div key={stop.id} className="flex flex-1 items-center gap-2">
-              <span
-                className={cn(
-                  "h-2 w-2 shrink-0 rounded-full",
-                  i === 0 ? "bg-saffron" : "bg-gold/40"
-                )}
-              />
-              {i < journeyStops.length - 1 && <span className="h-px flex-1 bg-gold/30" />}
-            </div>
+              <div className="relative z-10 flex flex-col items-center">
+                <span className="journey-anim font-display text-sm tracking-eyebrow text-gold">
+                  STEP {String(i + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className="journey-anim my-5 flex h-24 w-24 items-center justify-center rounded-full border border-gold/30 bg-white/40 text-4xl shadow-glass backdrop-blur-md sm:my-6 sm:h-28 sm:w-28 sm:text-5xl"
+                  aria-hidden
+                >
+                  {stop.glyph}
+                </span>
+                <h3 className="journey-anim font-display text-[clamp(2.2rem,6vw,4.5rem)] font-bold text-brown">
+                  {stop.title}
+                </h3>
+                <p className="journey-anim mt-4 max-w-md text-balance text-center font-quote text-lg italic text-brown-muted sm:text-xl">
+                  {stop.caption}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
       </div>

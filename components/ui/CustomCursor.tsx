@@ -22,6 +22,7 @@ const TRAIL = 6;
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
   const trailRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [enabled, setEnabled] = useState(false);
 
@@ -41,6 +42,7 @@ export function CustomCursor() {
     }
     const dot = dotRef.current;
     const ring = ringRef.current;
+    const halo = haloRef.current;
     if (!dot || !ring) return;
 
     // Hide the native cursor now that the custom one is on screen.
@@ -50,6 +52,8 @@ export function CustomCursor() {
     let mouseY = window.innerHeight / 2;
     let ringX = mouseX;
     let ringY = mouseY;
+    let haloX = mouseX;
+    let haloY = mouseY;
     const tx = new Array(TRAIL).fill(mouseX);
     const ty = new Array(TRAIL).fill(mouseY);
     let raf = 0;
@@ -57,11 +61,13 @@ export function CustomCursor() {
     // seed at centre so nothing flashes in the corner before the first move
     dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
     ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    if (halo) halo.style.transform = `translate(${haloX}px, ${haloY}px)`;
 
     const setVisible = (v: boolean) => {
       const op = v ? "1" : "0";
       dot.style.opacity = op;
       ring.style.opacity = op;
+      if (halo) halo.style.opacity = op;
       trailRefs.current.forEach((el) => {
         if (el) el.style.opacity = v ? el.dataset.op ?? "0" : "0";
       });
@@ -92,6 +98,11 @@ export function CustomCursor() {
       ringX += (mouseX - ringX) * 0.2;
       ringY += (mouseY - ringY) * 0.2;
       ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+
+      // divine halo: floats behind the pointer with a gentle lag
+      haloX += (mouseX - haloX) * 0.14;
+      haloY += (mouseY - haloY) * 0.14;
+      if (halo) halo.style.transform = `translate(${haloX}px, ${haloY}px)`;
 
       // comet trail: each dot chases the one before it
       let px = mouseX;
@@ -129,6 +140,18 @@ export function CustomCursor() {
 
   return (
     <>
+      {/* divine halo — a soft warm-gold aura that floats around the pointer.
+          Outer div is positioned by JS; inner div carries the radial glow and a
+          gentle breathing pulse (kept separate so position & pulse don't fight
+          over `transform`). Sits behind the trail, ring and dot. */}
+      <div
+        ref={haloRef}
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 z-[98] -ml-[46px] -mt-[46px] h-[92px] w-[92px]"
+      >
+        <div className="h-full w-full animate-breathe rounded-full bg-[radial-gradient(circle,rgba(185,132,63,0.40)_0%,rgba(194,163,94,0.20)_42%,rgba(194,163,94,0)_72%)] blur-[3px]" />
+      </div>
+
       {/* comet trail — saffron with a dark edge so it reads on any background */}
       {Array.from({ length: TRAIL }).map((_, i) => {
         const size = 8 - i * 0.9;

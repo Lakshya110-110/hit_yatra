@@ -29,10 +29,8 @@ export function IntroExperience() {
       mediaType="video"
       mediaSrc="/videos/hit-yatra-braj.mp4"
       posterSrc="/images/hit-yatra-poster.jpg"
-      bgImageSrc="/images/hit-yatra-temple.webp"
+      bgImageSrc="/images/hero-bg.jpg"
       title="Hit Yatra"
-      date="The Experience of Braj"
-      scrollToExpand="Scroll to enter Braj"
       textBlend
       onExpandedChange={handleExpandedChange}
     >

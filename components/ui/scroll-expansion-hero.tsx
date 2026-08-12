@@ -57,6 +57,18 @@ const ScrollExpandMedia = ({
     onExpandedChange?.(mediaFullyExpanded);
   }, [mediaFullyExpanded, onExpandedChange]);
 
+  // Allow the navbar (or any control) to skip the intro and unlock scrolling —
+  // e.g. clicking a nav link while the intro is still holding the page at top.
+  useEffect(() => {
+    const skip = () => {
+      setScrollProgress(1);
+      setShowContent(true);
+      setMediaFullyExpanded(true);
+    };
+    window.addEventListener('braj:skip-intro', skip);
+    return () => window.removeEventListener('braj:skip-intro', skip);
+  }, []);
+
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       if (mediaFullyExpanded && e.deltaY < 0 && window.scrollY <= 5) {

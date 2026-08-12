@@ -39,6 +39,7 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
   { label: "Journey", href: "#timeline" },
   { label: "Places", href: "#places" },

@@ -48,11 +48,11 @@ function scene(w: number, v: "hill" | "temple" | "grove") {
 const images = [
   { src: "/images/hit-yatra-guru.jpg", alt: "In sacred presence" }, // 0 · centre — zooms to fill
   { src: "/images/hit-yatra-temple.webp", alt: "The temples of Braj" }, // 1 · top
-  { src: scene(0.35, "grove"), alt: "The groves of Vrindavan" }, // 2 · left
-  { src: scene(0.9, "temple"), alt: "A temple at dusk" }, // 3 · right
+  { src: "/images/gallery/p42.jpg", alt: "The lanes of Vrindavan" }, // 2 · left
+  { src: "/images/gallery/p59.jpg", alt: "A dham beside the sacred waters" }, // 3 · right
   { src: "/images/hit-yatra-poster.jpg", alt: "Sunlight through Braj" }, // 4 · lower
-  { src: scene(0.55, "grove"), alt: "The groves at dusk" }, // 5 · lower pane
-  { src: scene(0.8, "hill"), alt: "The sacred hills" }, // 6 · small
+  { src: "/images/gallery/p32.jpg", alt: "The chhatri upon the kund" }, // 5 · lower pane
+  { src: "/images/gallery/p03.jpg", alt: "Braj at golden hour" }, // 6 · small
 ];
 
 export function GuruDarshan() {

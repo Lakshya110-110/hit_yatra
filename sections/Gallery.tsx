@@ -172,9 +172,22 @@ export function Gallery() {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 flex max-h-[85vh] w-full max-w-4xl flex-col items-center"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-twilight">
                 {items[lightbox].src ? (
-                  <Image src={resolveMedia(items[lightbox].src)} alt={items[lightbox].caption} fill className="object-contain" />
+                  items[lightbox].type === "video" ? (
+                    <video
+                      src={resolveMedia(items[lightbox].src)}
+                      poster={items[lightbox].poster ? resolveMedia(items[lightbox].poster) : undefined}
+                      className="h-full w-full object-contain"
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                    />
+                  ) : (
+                    <Image src={resolveMedia(items[lightbox].src)} alt={items[lightbox].caption} fill className="object-contain" />
+                  )
                 ) : (
                   <SceneTile warmth={items[lightbox].tone} variant="temple" />
                 )}

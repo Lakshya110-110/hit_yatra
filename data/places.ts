@@ -30,7 +30,7 @@ export const places: Place[] = [
     name: "Barsana",
     subtitle: "The land of Ladli Ji",
     scene: "hill",
-    image: "",
+    image: "/images/gallery/p09.jpg",
     history:
       "Barsana is revered as the birthplace of Shri Radha Rani. Crowning its four hills stands the Shriji Temple, its rose-gold sandstone glowing at dawn.",
     importance:
@@ -44,7 +44,7 @@ export const places: Place[] = [
     name: "Vrindavan",
     subtitle: "The forest of divine play",
     scene: "grove",
-    image: "",
+    image: "/images/gallery/p38.jpg",
     history:
       "Home to thousands of temples, Vrindavan is where the eternal leelas of Radha and Krishna unfold. The Radha Vallabh Temple remains its devotional soul.",
     importance:
@@ -58,7 +58,7 @@ export const places: Place[] = [
     name: "Nandgaon",
     subtitle: "The home of Nand Baba",
     scene: "temple",
-    image: "",
+    image: "/images/gallery/p65.jpg",
     history:
       "Nandgaon rests upon Nandishwar Hill, the childhood home of Lal Ji. The Nand Bhavan temple looks lovingly across the fields toward Barsana.",
     importance:
@@ -72,7 +72,7 @@ export const places: Place[] = [
     name: "Govardhan",
     subtitle: "The hill of surrender",
     scene: "hill",
-    image: "",
+    image: "/images/gallery/p32.jpg",
     history:
       "Govardhan Hill was lifted by Krishna to shelter Braj from the storm. Its 21-kilometre parikrama is walked by millions in devotion.",
     importance:
