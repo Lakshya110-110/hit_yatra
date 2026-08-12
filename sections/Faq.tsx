@@ -23,7 +23,7 @@ export function Faq() {
           {faqItems.map((item) => {
             const isOpen = open === item.id;
             return (
-              <Reveal key={item.id} as="div">
+              <Reveal key={item.id} as="div" once>
                 <button
                   onClick={() => setOpen(isOpen ? null : item.id)}
                   aria-expanded={isOpen}

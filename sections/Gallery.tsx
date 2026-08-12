@@ -7,6 +7,7 @@ import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SceneTile } from "@/components/backgrounds/SceneTile";
 import { resolveMedia } from "@/lib/cloudinary";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 import {
   galleryItems,
@@ -31,6 +32,10 @@ const spanClass: Record<GalleryItem["span"], string> = {
 export function Gallery() {
   const [filter, setFilter] = useState<GalleryCategory | "All">("All");
   const [lightbox, setLightbox] = useState<number | null>(null);
+  // Only hover-capable (desktop) devices get the inline <video> that plays on
+  // hover; touch devices show the poster still (no iOS native mute button, and
+  // the clip still plays in the lightbox on tap).
+  const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
 
   const items = useMemo(
     () => (filter === "All" ? galleryItems : galleryItems.filter((g) => g.category === filter)),
@@ -105,18 +110,28 @@ export function Gallery() {
               >
                 {item.src ? (
                   item.type === "video" ? (
-                    <video
-                      className="h-full w-full object-cover"
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      poster={item.poster ? resolveMedia(item.poster) : undefined}
-                      onMouseEnter={(e) => e.currentTarget.play()}
-                      onMouseLeave={(e) => e.currentTarget.pause()}
-                    >
-                      <source src={resolveMedia(item.src)} />
-                    </video>
+                    canHover ? (
+                      <video
+                        className="h-full w-full object-cover"
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        poster={item.poster ? resolveMedia(item.poster) : undefined}
+                        onMouseEnter={(e) => e.currentTarget.play()}
+                        onMouseLeave={(e) => e.currentTarget.pause()}
+                      >
+                        <source src={resolveMedia(item.src)} />
+                      </video>
+                    ) : (
+                      <Image
+                        src={resolveMedia(item.poster || item.src)}
+                        alt={item.caption}
+                        fill
+                        sizes="(max-width:768px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-[1200ms] ease-divine group-hover:scale-110"
+                      />
+                    )
                   ) : (
                     <Image
                       src={resolveMedia(item.src)}
