@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { gsap, ScrollTrigger } from "@/animations/gsap";
 import { journeyStops, timelineEyebrow, timelineTitle, timelineIntro } from "@/data/timeline";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -71,8 +72,16 @@ export function Timeline() {
 
           <ol className="mt-10 flex flex-col gap-5">
             {journeyStops.map((s, i) => (
-              <li
+              <motion.li
                 key={s.id}
+                {...(reduced
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 46, scale: 0.96 },
+                      whileInView: { opacity: 1, y: 0, scale: 1 },
+                      viewport: { once: false, margin: "-12% 0px -12% 0px" },
+                      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+                    })}
                 className="relative overflow-hidden rounded-3xl border border-white/40 shadow-soft"
               >
                 {s.poster && (
@@ -112,7 +121,7 @@ export function Timeline() {
                     {s.caption}
                   </p>
                 </div>
-              </li>
+              </motion.li>
             ))}
           </ol>
         </div>
