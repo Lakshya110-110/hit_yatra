@@ -23,3 +23,6 @@ next-env.d.ts
 
 # Scratch conversion scripts
 /_*.mjs
+
+.vercel
+.env*
