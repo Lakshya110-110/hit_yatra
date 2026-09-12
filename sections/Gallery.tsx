@@ -18,16 +18,10 @@ import {
   type GalleryItem,
 } from "@/data/gallery";
 
-const spanClass: Record<GalleryItem["span"], string> = {
-  sm: "h-52",
-  md: "h-72",
-  lg: "h-96",
-};
-
 /**
- * Gallery — Pinterest-style masonry (CSS columns) with animated category
- * filtering and a cinematic lightbox (keyboard + arrow navigation). Images,
- * videos, and animated SVG placeholders all live in the same grid.
+ * Gallery — a stable responsive grid with animated category filtering and a
+ * cinematic lightbox (keyboard + arrow navigation). Images, videos, and
+ * animated SVG placeholders all share the same predictable tile geometry.
  */
 export function Gallery() {
   const [filter, setFilter] = useState<GalleryCategory | "All">("All");
@@ -90,8 +84,8 @@ export function Gallery() {
           ))}
         </div>
 
-        {/* masonry */}
-        <motion.div layout className="mt-12 columns-2 gap-4 md:columns-3 [&>*]:mb-4">
+        {/* stable media grid: every tile keeps the same frame while loading */}
+        <motion.div layout className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {items.map((item, i) => (
               <motion.button
@@ -104,8 +98,7 @@ export function Gallery() {
                 onClick={() => setLightbox(i)}
                 data-cursor="grow"
                 className={cn(
-                  "group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-white/40 shadow-soft",
-                  spanClass[item.span]
+                  "group relative block aspect-[4/3] min-h-0 w-full overflow-hidden rounded-2xl border border-white/40 shadow-soft"
                 )}
               >
                 {item.src ? (
@@ -117,9 +110,15 @@ export function Gallery() {
                         loop
                         playsInline
                         preload="none"
+                        aria-label={item.caption}
                         poster={item.poster ? resolveMedia(item.poster) : undefined}
-                        onMouseEnter={(e) => e.currentTarget.play()}
-                        onMouseLeave={(e) => e.currentTarget.pause()}
+                        onMouseEnter={(e) => {
+                          void e.currentTarget.play().catch(() => undefined);
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.pause();
+                          e.currentTarget.currentTime = 0;
+                        }}
                       >
                         <source src={resolveMedia(item.src)} />
                       </video>
@@ -128,6 +127,7 @@ export function Gallery() {
                         src={resolveMedia(item.poster || item.src)}
                         alt={item.caption}
                         fill
+                        loading="lazy"
                         sizes="(max-width:768px) 50vw, 33vw"
                         className="object-cover transition-transform duration-[1200ms] ease-divine group-hover:scale-110"
                       />
@@ -137,6 +137,7 @@ export function Gallery() {
                       src={resolveMedia(item.src)}
                       alt={item.caption}
                       fill
+                        loading="lazy"
                       sizes="(max-width:768px) 50vw, 33vw"
                       className="object-cover transition-transform duration-[1200ms] ease-divine group-hover:scale-110"
                     />
@@ -200,6 +201,7 @@ export function Gallery() {
                       muted
                       loop
                       playsInline
+                      preload="metadata"
                     />
                   ) : (
                     <Image src={resolveMedia(items[lightbox].src)} alt={items[lightbox].caption} fill className="object-contain" />

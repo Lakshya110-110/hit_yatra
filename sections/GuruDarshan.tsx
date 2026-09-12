@@ -62,14 +62,14 @@ export function GuruDarshan() {
       <div className="relative flex h-[46vh] flex-col items-center justify-center px-6 text-center">
         <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-eyebrow text-gold">
           <span className="h-px w-8 bg-gold/60" aria-hidden />
-          A moment of darshan
+          Sant kripa
           <span className="h-px w-8 bg-gold/60" aria-hidden />
         </p>
         <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold text-brown">
-          In Sacred Presence
+          In the grace of a saint
         </h2>
         <p className="mt-4 max-w-md font-quote text-lg italic text-brown-muted">
-          Scroll slowly, and let Braj draw close.
+          Scroll slowly, and let the blessing of sacred company draw close.
         </p>
       </div>
 

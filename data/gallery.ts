@@ -10,6 +10,7 @@ export type GalleryCategory =
   | "Kirtan"
   | "Parikrama"
   | "Seva"
+  | "Sakhi Sewa"
   | "Moments"
   | "Blessings";
 
@@ -34,6 +35,7 @@ export const galleryCategories: (GalleryCategory | "All")[] = [
   "Kirtan",
   "Parikrama",
   "Seva",
+  "Sakhi Sewa",
   "Moments",
   "Blessings",
 ];
@@ -58,7 +60,6 @@ export const galleryItems: GalleryItem[] = [
   // ── Seva ────────────────────────────────────────────────────────────────
   { id: "s1", category: "Seva", type: "image", src: "/images/gallery/p74.jpg", caption: "Shringar seva — dressing the deities", span: "md", tone: 0.45 },
   { id: "s2", category: "Seva", type: "image", src: "/images/gallery/p45.jpg", caption: "Lamps lit in loving service", span: "sm", tone: 0.7 },
-  { id: "s3", category: "Seva", type: "image", src: "/images/gallery/p49.jpg", caption: "Compassion for every creature of Braj", span: "md", tone: 0.5 },
   { id: "s4", category: "Seva", type: "image", src: "/images/gallery/p23.jpg", caption: "Carrying the deities with loving care", span: "lg", tone: 0.4 },
   { id: "s5", category: "Seva", type: "image", src: "/images/gallery/p46.jpg", caption: "Evening lamps offered in the dark", span: "md", tone: 0.72 },
   { id: "s6", category: "Seva", type: "image", src: "/images/gallery/p16.jpg", caption: "In service, the deities held close", span: "sm", tone: 0.5 },
@@ -88,6 +89,8 @@ export const galleryItems: GalleryItem[] = [
   { id: "v-7638", category: "Seva", type: "video", src: "/videos/MVI_7638.mp4", poster: "/images/gallery/vposter-7638.jpg", caption: "Every ornament placed with love", span: "sm", tone: 0.5 },
   { id: "v-7709", category: "Seva", type: "video", src: "/videos/MVI_7709.mp4", poster: "/images/gallery/vposter-7709.jpg", caption: "Carrying the Lord through Braj", span: "md", tone: 0.4 },
   { id: "v-7953", category: "Seva", type: "video", src: "/videos/MVI_7953.mp4", poster: "/images/gallery/vposter-7953.jpg", caption: "Offerings tied with devotion", span: "sm", tone: 0.5 },
+  { id: "v-7803", category: "Sakhi Sewa", type: "video", src: "/videos/MVI_7803.mp4", poster: "/images/gallery/vposter-7803.jpg", caption: "Priya-Lal seva, offered with love", span: "md", tone: 0.55 },
+  { id: "v-7778", category: "Sakhi Sewa", type: "video", src: "/videos/MVI_7778.mp4", poster: "/images/gallery/vposter-7778.jpg", caption: "A tender moment of Sakhi Sewa", span: "sm", tone: 0.6 },
   { id: "v-7937", category: "Blessings", type: "video", src: "/videos/MVI_7937.mp4", poster: "/images/gallery/vposter-7937.jpg", caption: "Petals and marigold for the Lord", span: "md", tone: 0.85 },
   { id: "v-7945", category: "Blessings", type: "video", src: "/videos/MVI_7945.mp4", poster: "/images/gallery/vposter-7945.jpg", caption: "Garlands of grace", span: "sm", tone: 0.8 },
 ];

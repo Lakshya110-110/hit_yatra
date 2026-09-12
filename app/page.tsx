@@ -1,8 +1,8 @@
 import { IntroExperience } from "@/sections/IntroExperience";
 import { About } from "@/sections/About";
 import { WhyBegan } from "@/sections/WhyBegan";
-import { Timeline } from "@/sections/Timeline";
 import { Places } from "@/sections/Places";
+import { Travel } from "@/sections/Travel";
 import { Gallery } from "@/sections/Gallery";
 import { GuruDarshan } from "@/sections/GuruDarshan";
 import { Testimonials } from "@/sections/Testimonials";
@@ -21,8 +21,8 @@ export default function Home() {
       <IntroExperience />
       <About />
       <WhyBegan />
-      <Timeline />
       <Places />
+      <Travel />
       <Gallery />
       <GuruDarshan />
       <Testimonials />

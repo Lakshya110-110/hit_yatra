@@ -5,7 +5,7 @@ export interface Testimonial {
   place: string;
 }
 
-export const testimonialsEyebrow = "Voices of devotees";
+export const testimonialsEyebrow = "Reviews from the yatra";
 export const testimonialsTitle = "Hearts Touched by Braj";
 
 export const testimonials: Testimonial[] = [

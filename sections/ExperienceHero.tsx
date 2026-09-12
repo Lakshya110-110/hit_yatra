@@ -69,7 +69,7 @@ function ExperienceContent() {
 
       <div className="flex flex-wrap gap-4">
         <Link
-          href="/#timeline"
+          href="/#places"
           className="rounded-full bg-brown px-6 py-3 font-medium text-cream transition-colors duration-500 hover:bg-saffron"
         >
           Explore the journey

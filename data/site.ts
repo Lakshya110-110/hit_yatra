@@ -41,8 +41,8 @@ export const site = {
 export const navLinks = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Journey", href: "#timeline" },
   { label: "Places", href: "#places" },
+  { label: "Travel", href: "#travel" },
   { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
 ] as const;
